@@ -1,0 +1,141 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20,10,20,16">
+
+            <!-- Header -->
+            <Grid Margin="0,0,0,14">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE774;" Style="{StaticResource Icon}" FontSize="20" Foreground="{DynamicResource Accent}" Margin="0,0,10,0"/>
+                    <TextBlock Text="Time Zone Converter" FontFamily="{StaticResource DisplayFont}" FontSize="20" FontWeight="SemiBold"/>
+                </StackPanel>
+                <Button x:Name="BtnTheme" Style="{StaticResource SubtleButton}" HorizontalAlignment="Right" ToolTip="Switch theme">
+                    <TextBlock x:Name="ThemeGlyph" Text="&#xE706;" Style="{StaticResource Icon}" FontSize="16"/>
+                </Button>
+            </Grid>
+
+            <!-- Your timezone -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="YOUR TIMEZONE" Style="{StaticResource Caption}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="CmbMine" IsTextSearchEnabled="True" TextSearch.TextPath="SearchName"/>
+                        <Button x:Name="BtnDetect" Grid.Column="1" Margin="8,0,0,0" ToolTip="Use the timezone Windows is set to">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE81D;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                                <TextBlock Text="Auto-detect"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <Grid Margin="2,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="MineGlyph" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="12"
+                                   Foreground="{DynamicResource Success}" Margin="0,2,6,0" VerticalAlignment="Top"/>
+                        <TextBlock x:Name="MineStatus" Grid.Column="1" Foreground="{DynamicResource TextSecondary}" FontSize="12.5" TextWrapping="Wrap"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Input -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="TIME TO CONVERT" Style="{StaticResource Caption}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtInput" FontSize="20" Padding="12,8" Tag="e.g. 11am PT"/>
+                        <Button x:Name="BtnPaste" Grid.Column="1" Margin="8,0,0,0" ToolTip="Paste from clipboard">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE77F;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                                <TextBlock Text="Paste"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <WrapPanel x:Name="Examples" Margin="0,12,0,-6"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Result -->
+            <Border Style="{StaticResource Card}" Padding="20,16">
+                <StackPanel>
+                    <TextBlock Text="IN YOUR TIME" Style="{StaticResource Caption}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ResultGlyph" Style="{StaticResource Icon}" FontSize="30" Margin="0,4,14,0"/>
+                        <TextBlock x:Name="ResultTime" Text="--:--" FontFamily="{StaticResource DisplayFont}" FontSize="52"
+                                   FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                        <Border x:Name="DayBadge" Background="{DynamicResource ControlFill}" BorderBrush="{DynamicResource ControlStroke}"
+                                BorderThickness="1" CornerRadius="10" Padding="9,2" Margin="14,6,0,0" VerticalAlignment="Center"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="DayBadgeText" FontSize="12.5" FontWeight="SemiBold"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="ResultDate" FontSize="17" Margin="0,0,0,2"/>
+                    <TextBlock x:Name="ResultRelative" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource TextSecondary}" FontSize="14.5" TextWrapping="Wrap"
+                               Margin="0,4,0,0" Visibility="Collapsed"/>
+
+                    <!-- Source line -->
+                    <Border x:Name="SourcePanel" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0"
+                            Margin="0,14,0,0" Padding="0,12,0,0" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="SourceGlyph" Style="{StaticResource Icon}" FontSize="18" VerticalAlignment="Top" Margin="0,2,12,0"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="SourceTime" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="SourceZone" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="SourceAssumed" Foreground="{DynamicResource TextTertiary}" FontSize="12.5"
+                                           TextWrapping="Wrap" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Warnings (Fluent InfoBar) -->
+                    <Border x:Name="NotesBar" Background="{DynamicResource CautionBg}" BorderBrush="{DynamicResource CautionStroke}"
+                            BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,12,0,0" Visibility="Collapsed">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" Foreground="{DynamicResource CautionIcon}"
+                                       VerticalAlignment="Top" Margin="0,2,10,0"/>
+                            <TextBlock x:Name="NotesText" Grid.Column="1" TextWrapping="Wrap" FontSize="13"/>
+                        </Grid>
+                    </Border>
+
+                    <Button x:Name="BtnCopy" Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,16,0,0"
+                            IsEnabled="False" ToolTip="Copy the converted time (Ctrl+Shift+C)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="CopyGlyph" Text="&#xE8C8;" Style="{StaticResource Icon}" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="CopyText" Text="Copy result"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Settings -->
+            <Border Style="{StaticResource Card}" Margin="0">
+                <StackPanel>
+                    <TextBlock Text="IF NO TIMEZONE IS WRITTEN, ASSUME" Style="{StaticResource Caption}"/>
+                    <ComboBox x:Name="CmbFallback" IsTextSearchEnabled="True" TextSearch.TextPath="SearchName"/>
+                    <WrapPanel Margin="0,14,0,0">
+                        <CheckBox x:Name="ChkTop" Content="Always on top" Margin="0,0,24,6"/>
+                        <CheckBox x:Name="ChkClip" Content="Read clipboard on start" Margin="0,0,0,6"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Grid>

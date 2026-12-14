@@ -12,6 +12,7 @@ namespace TimeZoneConverter
         public string FallbackZoneId = "UTC";  // assumed when the text names no zone
         public bool AlwaysOnTop = false;
         public bool ReadClipboard = true;      // prefill from clipboard on start
+        public bool DarkMode = true;           // dark theme is the default
 
         static string FilePath
         {
@@ -40,6 +41,7 @@ namespace TimeZoneConverter
                 if (d.TryGetValue("FallbackZoneId", out v) && v.Length > 0) s.FallbackZoneId = v;
                 if (d.TryGetValue("AlwaysOnTop", out v)) s.AlwaysOnTop = v == "1";
                 if (d.TryGetValue("ReadClipboard", out v)) s.ReadClipboard = v != "0";
+                if (d.TryGetValue("DarkMode", out v)) s.DarkMode = v != "0";
             }
             catch (Exception) { }
             return s;
@@ -57,6 +59,7 @@ namespace TimeZoneConverter
                     "FallbackZoneId=" + (FallbackZoneId ?? "UTC"),
                     "AlwaysOnTop=" + (AlwaysOnTop ? "1" : "0"),
                     "ReadClipboard=" + (ReadClipboard ? "1" : "0"),
+                    "DarkMode=" + (DarkMode ? "1" : "0"),
                 });
             }
             catch (Exception) { }

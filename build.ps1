@@ -12,11 +12,14 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $icon = Join-Path $root 'assets\app.ico'
 if (-not (Test-Path $icon)) { & (Join-Path $root 'assets\make-icon.ps1') -OutFile $icon }
 
-$src  = 'TimeParser.cs', 'Settings.cs', 'MainForm.cs', 'Program.cs' | ForEach-Object { Join-Path $root "src\$_" }
-$refs = '/r:System.dll', '/r:System.Core.dll', '/r:System.Drawing.dll', '/r:System.Windows.Forms.dll'
+$src  = 'TimeParser.cs', 'Settings.cs', 'Theme.cs', 'MainWindow.cs', 'Program.cs' | ForEach-Object { Join-Path $root "src\$_" }
+$wpf  = Join-Path (Split-Path $csc) 'WPF'
+$refs = "/lib:$wpf", '/r:System.dll', '/r:System.Core.dll', '/r:System.Xaml.dll', '/r:WindowsBase.dll',
+        '/r:PresentationCore.dll', '/r:PresentationFramework.dll'
+$res  = 'Theme.xaml', 'MainView.xaml' | ForEach-Object { "/resource:$root\src\$_,TimeZoneConverter.$_" }
 
 & $csc /nologo /target:winexe /optimize+ /platform:anycpu "/out:$out\TimeZoneConverter.exe" `
-    "/win32icon:$icon" "/win32manifest:$root\src\app.manifest" @refs @src
+    "/win32icon:$icon" "/win32manifest:$root\src\app.manifest" @refs @res @src
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 Write-Host "Built $out\TimeZoneConverter.exe"
 

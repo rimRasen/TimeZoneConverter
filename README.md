@@ -2,6 +2,11 @@
 
 A tiny Windows app that turns times like **"11am PT"** into **your** local time — no googling.
 
+<p>
+  <img src="docs/screenshot-dark.png" width="400" alt="Dark mode">
+  <img src="docs/screenshot-light.png" width="400" alt="Light mode">
+</p>
+
 Type or paste text such as:
 
 | You type | It understands |
@@ -24,7 +29,9 @@ It shows the result in your timezone, the date (with "next day" / "previous day"
 - Knows common abbreviations (PT, ET, CT, MT, CET, BST, IST, JST, AEST, …), zone names ("pacific", "eastern time") and 70+ cities.
 - If no timezone is written, it uses one you choose (UTC by default).
 - **Reads the clipboard on start**: copy "11am PT", open the app, the answer is already there (can be turned off).
-- Copy the result, always-on-top mode, `Esc` to close.
+- Windows 11 Fluent-style design with **dark mode (default)** and light mode; switch with the sun/moon button.
+- Day/night icons next to each time, a "+1 day" badge when the date changes, and clickable examples.
+- Copy the result (`Ctrl+Shift+C`), always-on-top mode, `Esc` to close.
 - One small `.exe`, no install required, no internet, no telemetry. Settings live in `%APPDATA%\TimeZoneConverter\settings.ini`.
 
 ## Install
@@ -56,7 +63,10 @@ The exe lands in `dist\`. `-Test` also runs the parser tests in `tests\ParserTes
 
 ```
 src/TimeParser.cs   text -> date/time/zone parsing and conversion
-src/MainForm.cs     the window
+src/MainWindow.cs   the window (WPF)
+src/MainView.xaml   window layout
+src/Theme.xaml      Fluent-style control styles
+src/Theme.cs        dark/light color palettes, dark title bar
 src/Settings.cs     settings file
 assets/make-icon.ps1  draws the app icon
 tests/ParserTests.cs
